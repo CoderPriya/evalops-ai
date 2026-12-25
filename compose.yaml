@@ -1,0 +1,50 @@
+name: evalops
+x-service: &service
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://evalops:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/evalops
+    EVALOPS_API_KEYS: ${EVALOPS_API_KEYS:?set EVALOPS_API_KEYS}
+    EVALOPS_METRICS_KEY: ${EVALOPS_METRICS_KEY:-}
+    EVALOPS_PLUGIN_MODULES: ${EVALOPS_PLUGIN_MODULES:-}
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: evalops
+      POSTGRES_USER: evalops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evalops -d evalops"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *service
+    command: ["alembic", "upgrade", "head"]
+  api:
+    <<: *service
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health/ready',timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  worker:
+    <<: *service
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "evalops.worker"]
+    restart: unless-stopped
+volumes:
+  postgres-data:

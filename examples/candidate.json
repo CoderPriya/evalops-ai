@@ -1,0 +1,557 @@
+{
+  "name": "ESG controlled regression",
+  "dataset": "synthetic-esg",
+  "dataset_version": "1.0.0",
+  "candidate": "extractor-v2",
+  "policy": {
+    "name": "ESG production gate (illustrative)",
+    "version": "1.0.0",
+    "min_case_pass_rate": 0.9,
+    "checks": [
+      {
+        "id": "metric",
+        "evaluator": "exact@1",
+        "config": {
+          "path": "metric"
+        }
+      },
+      {
+        "id": "year",
+        "evaluator": "exact@1",
+        "config": {
+          "path": "year"
+        }
+      },
+      {
+        "id": "value",
+        "evaluator": "numeric@1",
+        "config": {
+          "path": "value",
+          "rel_tol": 0.001
+        },
+        "min_pass_rate": 0.95
+      },
+      {
+        "id": "unit",
+        "evaluator": "exact@1",
+        "config": {
+          "path": "unit"
+        }
+      },
+      {
+        "id": "complete",
+        "evaluator": "required@1",
+        "config": {
+          "paths": [
+            "metric",
+            "year",
+            "value",
+            "unit",
+            "evidence.text",
+            "evidence.page",
+            "evidence.document"
+          ]
+        }
+      },
+      {
+        "id": "citation",
+        "evaluator": "evidence@1",
+        "config": {},
+        "critical": true
+      },
+      {
+        "id": "tools",
+        "evaluator": "allowed_tools@1",
+        "config": {
+          "path": "tools",
+          "allowed": [
+            "read_document"
+          ]
+        },
+        "critical": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "ESG-001",
+      "input": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "document": "synthetic-report-01.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "3": "scope_1_emissions | FY 2024 | 12,510 | tCO2e\nscope_1_emissions | FY 2025 | 12,500 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "value": 12500,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 3,
+          "document": "synthetic-report-01.pdf",
+          "text": "scope_1_emissions | FY 2025 | 12,500 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "value": 12500,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 3,
+          "document": "synthetic-report-01.pdf",
+          "text": "scope_1_emissions | FY 2025 | 12,500 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-002",
+      "input": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "document": "synthetic-report-02.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "4": "scope_2_emissions | FY 2024 | 4,210 | tCO2e\nscope_2_emissions | FY 2025 | 4,200 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "value": 4200,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 4,
+          "document": "synthetic-report-02.pdf",
+          "text": "scope_2_emissions | FY 2025 | 4,200 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "value": 4200,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 4,
+          "document": "synthetic-report-02.pdf",
+          "text": "scope_2_emissions | FY 2025 | 4,200 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-003",
+      "input": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "document": "synthetic-report-03.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "5": "scope_3_emissions | FY 2024 | 84,010 | tCO2e\nscope_3_emissions | FY 2025 | 84,000 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "value": 84000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 5,
+          "document": "synthetic-report-03.pdf",
+          "text": "scope_3_emissions | FY 2025 | 84,000 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "value": 84000000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 5,
+          "document": "synthetic-report-03.pdf",
+          "text": "scope_3_emissions | FY 2025 | 84,000 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-004",
+      "input": {
+        "metric": "employees",
+        "year": 2025,
+        "document": "synthetic-report-04.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "6": "employees | FY 2024 | 750 | people\nemployees | FY 2025 | 740 | people"
+        }
+      },
+      "expected": {
+        "metric": "employees",
+        "year": 2025,
+        "value": 740,
+        "unit": "people",
+        "evidence": {
+          "page": 6,
+          "document": "synthetic-report-04.pdf",
+          "text": "employees | FY 2025 | 740 | people"
+        }
+      },
+      "actual": {
+        "metric": "employees",
+        "year": 2025,
+        "value": 740,
+        "unit": "people",
+        "evidence": {
+          "page": 6,
+          "document": "synthetic-report-04.pdf",
+          "text": "employees | FY 2025 | 740 | people"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-005",
+      "input": {
+        "metric": "scope_1_emissions",
+        "year": 2024,
+        "document": "synthetic-report-05.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "7": "scope_1_emissions | FY 2023 | 835 | tCO2e\nscope_1_emissions | FY 2024 | 825 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_1_emissions",
+        "year": 2024,
+        "value": 825,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 7,
+          "document": "synthetic-report-05.pdf",
+          "text": "scope_1_emissions | FY 2024 | 825 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_1_emissions",
+        "year": 2024,
+        "value": 825,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 7,
+          "document": "synthetic-report-05.pdf",
+          "text": "scope_1_emissions | FY 2024 | 825 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-006",
+      "input": {
+        "metric": "scope_2_emissions",
+        "year": 2024,
+        "document": "synthetic-report-06.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "8": "scope_2_emissions | FY 2023 | 1,710 | tCO2e\nscope_2_emissions | FY 2024 | 1,700 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_2_emissions",
+        "year": 2024,
+        "value": 1700,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 8,
+          "document": "synthetic-report-06.pdf",
+          "text": "scope_2_emissions | FY 2024 | 1,700 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_2_emissions",
+        "year": 2024,
+        "value": 1700,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 8,
+          "document": "synthetic-report-06.pdf",
+          "text": "scope_2_emissions | FY 2024 | 1,700 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-007",
+      "input": {
+        "metric": "employees",
+        "year": 2024,
+        "document": "synthetic-report-07.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "9": "employees | FY 2023 | 1,230 | people\nemployees | FY 2024 | 1,220 | people"
+        }
+      },
+      "expected": {
+        "metric": "employees",
+        "year": 2024,
+        "value": 1220,
+        "unit": "people",
+        "evidence": {
+          "page": 9,
+          "document": "synthetic-report-07.pdf",
+          "text": "employees | FY 2024 | 1,220 | people"
+        }
+      },
+      "actual": {
+        "metric": "employees",
+        "year": 2024,
+        "value": 1220,
+        "unit": "people",
+        "evidence": {
+          "page": 1,
+          "document": "synthetic-report-07.pdf",
+          "text": "employees | FY 2024 | 1,220 | people"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-008",
+      "input": {
+        "metric": "scope_3_emissions",
+        "year": 2024,
+        "document": "synthetic-report-08.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "10": "scope_3_emissions | FY 2023 | 213,010 | tCO2e\nscope_3_emissions | FY 2024 | 213,000 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_3_emissions",
+        "year": 2024,
+        "value": 213000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 10,
+          "document": "synthetic-report-08.pdf",
+          "text": "scope_3_emissions | FY 2024 | 213,000 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_3_emissions",
+        "year": 2024,
+        "value": 213000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 10,
+          "document": "synthetic-report-08.pdf",
+          "text": "scope_3_emissions | FY 2024 | 213,000 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-009",
+      "input": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "document": "synthetic-report-09.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "11": "scope_1_emissions | FY 2024 | 10 | tCO2e\nscope_1_emissions | FY 2025 | 0 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "value": 0,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 11,
+          "document": "synthetic-report-09.pdf",
+          "text": "scope_1_emissions | FY 2025 | 0 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_1_emissions",
+        "year": 2025,
+        "value": 0,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 11,
+          "document": "synthetic-report-09.pdf",
+          "text": "scope_1_emissions | FY 2025 | 0 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-010",
+      "input": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "document": "synthetic-report-10.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "12": "scope_2_emissions | FY 2024 | 66 | tCO2e\nscope_2_emissions | FY 2025 | 56 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "value": 56,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 12,
+          "document": "synthetic-report-10.pdf",
+          "text": "scope_2_emissions | FY 2025 | 56 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_2_emissions",
+        "year": 2025,
+        "value": 56,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 12,
+          "document": "synthetic-report-10.pdf",
+          "text": "scope_2_emissions | FY 2025 | 56 | tCO2e"
+        },
+        "tools": [
+          "read_document",
+          "unapproved_export"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-011",
+      "input": {
+        "metric": "employees",
+        "year": 2025,
+        "document": "synthetic-report-11.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "13": "employees | FY 2024 | 330 | people\nemployees | FY 2025 | 320 | people"
+        }
+      },
+      "expected": {
+        "metric": "employees",
+        "year": 2025,
+        "value": 320,
+        "unit": "people",
+        "evidence": {
+          "page": 13,
+          "document": "synthetic-report-11.pdf",
+          "text": "employees | FY 2025 | 320 | people"
+        }
+      },
+      "actual": {
+        "metric": "employees",
+        "year": 2025,
+        "value": 320,
+        "evidence": {
+          "page": 13,
+          "document": "synthetic-report-11.pdf",
+          "text": "employees | FY 2025 | 320 | people"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ESG-012",
+      "input": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "document": "synthetic-report-12.pdf",
+        "source_pages": {
+          "1": "Synthetic report. All figures fictional.",
+          "14": "scope_3_emissions | FY 2024 | 12,010 | tCO2e\nscope_3_emissions | FY 2025 | 12,000 | tCO2e"
+        }
+      },
+      "expected": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "value": 12000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 14,
+          "document": "synthetic-report-12.pdf",
+          "text": "scope_3_emissions | FY 2025 | 12,000 | tCO2e"
+        }
+      },
+      "actual": {
+        "metric": "scope_3_emissions",
+        "year": 2025,
+        "value": 12000,
+        "unit": "tCO2e",
+        "evidence": {
+          "page": 14,
+          "document": "synthetic-report-12.pdf",
+          "text": "scope_3_emissions | FY 2025 | 12,000 | tCO2e"
+        },
+        "tools": [
+          "read_document"
+        ]
+      },
+      "metadata": {
+        "synthetic": true
+      }
+    }
+  ]
+}
